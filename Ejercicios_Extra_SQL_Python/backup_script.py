@@ -14,9 +14,11 @@ DB_CONFIG = {
 def create_backup():
     # Create a backup of the database tables and save it as a CSV file
     backup_folder = "db_backups"
-    if not os.path.exists(backup_folder):
-        os.makedirs(backup_folder)
-        print(f"Backup folder '{backup_folder}' created.")
+
+    os.makedirs(
+            backup_folder,
+            exist_ok=True)
+    print(f"Backup folder '{backup_folder}' created.")
 
     # Get the current date for the backup file name
     current_date = datetime.now().strftime("%Y-%m-%d")
@@ -25,6 +27,8 @@ def create_backup():
     tables_to_export = ["users", "cars", "rentals"]
 
     connection = None
+    cursor = None
+
     try:
         # Connect to the PostgreSQL database
         print("Connecting to the PostgreSQL database...")
@@ -36,14 +40,15 @@ def create_backup():
             file_path = os.path.join(backup_folder, f"{table}_backup_{current_date}.csv")
 
         # Query to select all data from the users table
-        query = (f"SELECT * FROM lyfter_car_rental.{table}")
+        query = f"SELECT * FROM {table};"
         cursor.execute(query)
 
         column_names = [desc[0] for desc in cursor.description]
         rows = cursor.fetchall()
 
         # Write the data to a CSV file
-        with open(file_path, mode='w', newline='') as file:
+        with open(file_path, mode='w', newline='', encoding='utf-8'
+        ) as file:
             writer = csv.writer(file)
             # Write the header
             writer.writerow(column_names)
@@ -59,6 +64,7 @@ def create_backup():
     finally:
         if cursor:
             cursor.close()
+
         if connection:
             connection.close()
             print("Database connection closed.")

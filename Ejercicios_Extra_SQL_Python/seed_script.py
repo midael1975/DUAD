@@ -94,17 +94,21 @@ def seed_database(
                 random.choice(car_brands),
                 random.choice(car_models),
                 random.randint(2015, 2025),
-                random.choice(["AVAILABLE", "RENTED"])
+                "AVAILABLE"
             ))
 
             car_ids.append(cursor.fetchone()[0])
 
-        print(f"{len(car_ids)} cars created.")
+        print(f"{num_cars} cars created.")
 
         # -------------------
         # RENTALS
         # -------------------
         print("Creating rentals...")
+        
+        active_rentals = random.sample(
+            car_ids,
+            k=random.randint(10, 30))
 
         for _ in range(num_rentals):
 
@@ -115,11 +119,21 @@ def seed_database(
                 start_date="-2y",
                 end_date="today"
             )
+            if car_id in active_rentals:
 
-            return_date = fake.date_between(
-                start_date=rental_date,
-                end_date="+30d"
-            )
+                return_date = None
+
+                cursor.execute("""
+                    UPDATE cars
+                    SET car_status = 'RENTED'
+                    WHERE id = %s
+                """, (car_id,)
+                )
+            else:
+                return_date = fake.date_between(
+                    start_date=rental_date,
+                    end_date="+30d"
+                )
 
             cursor.execute("""
                 INSERT INTO rentals (
@@ -136,14 +150,9 @@ def seed_database(
                 return_date
             ))
 
-        print(f"{num_rentals} rentals created.")
-
         conn.commit()
 
-        print("\nDatabase seeded successfully!")
-        print(f"Users: {num_users}")
-        print(f"Cars: {num_cars}")
-        print(f"Rentals: {num_rentals}")
+        print("Database seeding completed successfully.")
 
     except Exception as e:
 
