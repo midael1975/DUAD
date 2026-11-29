@@ -39,24 +39,23 @@ def create_backup():
         for table in tables_to_export:
             file_path = os.path.join(backup_folder, f"{table}_backup_{current_date}.csv")
 
-        # Query to select all data from the users table
-        query = f"SELECT * FROM {table};"
-        cursor.execute(query)
+            # Query to select all data from the current table
+            query = f"SELECT * FROM {table};"
+            cursor.execute(query)
 
-        column_names = [desc[0] for desc in cursor.description]
-        rows = cursor.fetchall()
+            column_names = [desc[0] for desc in cursor.description]
+            rows = cursor.fetchall()
 
-        # Write the data to a CSV file
-        with open(file_path, mode='w', newline='', encoding='utf-8'
-        ) as file:
-            writer = csv.writer(file)
-            # Write the header
-            writer.writerow(column_names)
-            # Write the data rows
-            writer.writerows(rows)
+            # Write the data to a CSV file
+            with open(file_path, mode='w', newline='', encoding='utf-8'
+            ) as file:
+                writer = csv.writer(file)
+                # Write the header
+                writer.writerow(column_names)
+                # Write the data rows
+                writer.writerows(rows)
 
-        print(f"Backup created successfully: {file_path}")
-        cursor.close()
+            print(f"Backup created successfully: {file_path}")
 
     except Exception as e:
         print(f"Error creating backup: {e}")

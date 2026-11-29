@@ -106,9 +106,9 @@ def seed_database(
         # -------------------
         print("Creating rentals...")
         
-        active_rentals = random.sample(
+        active_rentals = set(random.sample(
             car_ids,
-            k=random.randint(10, 30))
+            k=random.randint(10, 30)))
 
         for _ in range(num_rentals):
 
@@ -120,6 +120,7 @@ def seed_database(
                 end_date="today"
             )
             if car_id in active_rentals:
+                active_rentals.remove(car_id)
 
                 return_date = None
 
