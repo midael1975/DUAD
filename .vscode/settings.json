@@ -1,8 +1,12 @@
 {
     "cSpell.words": [
+        "Anytown",
+        "Conexión",
         "correcto",
         "creando",
         "devolvió",
+        "Ejercicios",
+        "exitosa",
         "fastapi",
         "heght",
         "HGCM",
@@ -16,12 +20,14 @@
         "psycopg",
         "pycache",
         "pydantic",
+        "rentacar",
         "Revisamos",
         "schemaname",
         "SQLERRM",
         "tarea",
         "uvicorn",
         "VARCHAR",
-        "venv"
+        "venv",
+        "Versión"
     ]
 }
